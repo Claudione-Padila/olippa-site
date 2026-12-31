@@ -51,7 +51,14 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 .logo small{font-weight:300;font-size:.56rem;letter-spacing:.2em;margin-top:5px;display:block}
 nav{display:flex;gap:26px;align-items:center}
 nav a{text-decoration:none;font-size:.92rem;color:var(--mut)} nav a:hover{color:var(--terra)}
-@media(max-width:760px){nav a.l{display:none}}
+.mb{display:none;font:400 .88rem Jost,sans-serif;color:var(--noite);background:transparent;border:1px solid var(--terra);border-radius:999px;padding:9px 16px;cursor:pointer}
+.mp{position:absolute;left:0;right:0;top:100%;background:var(--marfim);border-bottom:1px solid var(--fio);padding:6px 24px 14px;box-shadow:0 10px 18px rgba(0,0,0,.08)}
+.mp a{display:block;padding:14px 4px;text-decoration:none;color:var(--noite);border-bottom:1px solid var(--fio)}
+.mp a:last-child{border-bottom:0}
+.btn.sm{position:relative;white-space:nowrap}.mb{white-space:nowrap}
+@media(max-width:760px){nav a.l{display:none}.mb{display:inline-block}nav{gap:10px}.btn.sm{padding:10px 16px;font-size:.85rem}}
+@media(max-width:520px){.btn.sm .d{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(min-width:761px){.mp{display:none!important}}
 .btn{display:inline-block;border:0;cursor:pointer;font:400 .98rem Jost,sans-serif;text-decoration:none;background:var(--noite);color:var(--papel);padding:15px 30px;border-radius:999px;transition:.25s}
 .btn:hover{background:var(--terra)}
 .btn.o{background:transparent;color:var(--noite);border:1px solid var(--nude)} .btn.o:hover{background:var(--blush);color:var(--noite)}
@@ -105,12 +112,13 @@ details.ex .nota{margin-top:18px;font-size:.88rem}
 summary{cursor:pointer;font-family:Jost,sans-serif;font-weight:300;font-size:1.3rem;color:var(--noite);list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"+";color:var(--terra)} details[open] summary::after{content:"–"}
 details p{margin-top:12px;color:var(--mut);max-width:680px}
-footer{background:var(--areia);color:var(--txt);padding:60px 0;font-size:.93rem;border-top:1px solid var(--fio)}
+footer{background:var(--areia);color:var(--txt);padding:60px 0 100px;font-size:.93rem;border-top:1px solid var(--fio)}
 footer .logo{color:var(--noite)} footer a{color:var(--noite)}
 footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
 footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
-.zap{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--noite);color:var(--marfim);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:500;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;transition:opacity .2s;background:var(--noite);color:var(--marfim);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:500;box-shadow:0 8px 22px rgba(0,0,0,.22)}
 
+.zap.off{opacity:0;visibility:hidden}
 .expl{margin-top:14px}
 .expl .vazio{font-size:.88rem;color:var(--mut);opacity:.8}
 .expl .it{background:var(--papel);border:1px solid var(--fio);border-radius:18px;padding:16px 20px;margin-top:10px;max-width:760px}
@@ -123,8 +131,10 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
 
 <header><div class="w">
  <a class="logo" href="#topo" aria-label="Olippa, biomedicina e estética"><img src="logo.png" alt="Olippa biomedicina e estética" width="180" height="57"></a>
- <nav><a class="l" href="#cuidados">Cuidados</a><a class="l" href="#larissa">Dra. Larissa</a><a class="l" href="#avaliacao">Avaliação</a><a class="l" href="#duvidas">Dúvidas</a><a class="btn sm" href="#agendar">Agendar avaliação</a></nav>
-</div></header>
+ <nav><a class="l" href="#cuidados">Cuidados</a><a class="l" href="#larissa">Dra. Larissa</a><a class="l" href="#avaliacao">Avaliação</a><a class="l" href="#duvidas">Dúvidas</a><button class="mb" type="button" aria-expanded="false" aria-controls="mp">Menu</button><a class="btn sm" href="#agendar">Agendar<span class="d"> avaliação</span></a></nav>
+</div>
+<div class="mp" id="mp" hidden><a href="#cuidados">Cuidados</a><a href="#larissa">Dra. Larissa</a><a href="#avaliacao">Avaliação</a><a href="#duvidas">Dúvidas</a></div>
+</header>
 
 <main id="topo">
 <section class="hero"><div class="w">
@@ -283,6 +293,13 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   var fonte={};
   [].slice.call(document.querySelectorAll('#fonte-ex div')).forEach(function(d){var t=d.querySelector('dt'),x=d.querySelector('dd');if(t&&x)fonte[t.textContent.trim()]=x.textContent.trim()});
   var grupos=[].slice.call(document.querySelectorAll('.grupo'));
+  var mb=document.querySelector('.mb'),mp=$('mp');
+  function fechaMenu(){mp.hidden=true;mb.setAttribute('aria-expanded','false')}
+  mb.addEventListener('click',function(){var abrir=mp.hidden;mp.hidden=!abrir;mb.setAttribute('aria-expanded',String(abrir))});
+  [].slice.call(mp.querySelectorAll('a')).forEach(function(a){a.addEventListener('click',fechaMenu)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mp.hidden){fechaMenu();mb.focus()}});
+  var zap=document.querySelector('.zap'),ag=$('agendar');
+  if(zap&&ag&&'IntersectionObserver' in window){new IntersectionObserver(function(e){zap.classList.toggle('off',e[0].isIntersecting)}).observe(ag)}
   var ativo=null,mostrado=null;
   function explica(){
     if(mostrado===ativo)return;
