@@ -324,7 +324,9 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
     var sel=checks.filter(function(c){return c.checked}).map(function(c){return c.value});
     var txtEsc=sel.length?sel.join(', '):'Nenhum ainda. Escolha acima, em "O que a Olippa cuida", ou deixe em branco para conversar sobre isso na avaliação.';
     if($('escolhidos').textContent!==txtEsc)$('escolhidos').textContent=txtEsc;
-    if(dia.value==='Sábado'){turno.value='Manhã';}
+    var sab=dia.value==='Sábado';
+    [].slice.call(turno.options).forEach(function(o){if(o.value==='Tarde')o.disabled=sab});
+    if(sab&&turno.value==='Tarde')turno.value='Manhã';
     $('dicaSab').hidden=dia.value!=='Sábado';
     var n=nome.value.trim();
     var m='Olá! '+(n?'Meu nome é '+n+'. ':'')+'Gostaria de agendar uma avaliação'+(sel.length?' para: '+sel.join(', '):'')+'.\nMelhor dia: '+dia.value+'.\nMelhor turno: '+turno.value+'.';
