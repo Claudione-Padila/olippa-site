@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--marfim:#F6F5EC;--papel:#EFE7DA;--areia:#E1DACA;--blush:#EFE7DA;--neutro:#C1B6A4;--nude:#B29079;--terra:#5B4C43;--noite:#2B211C;--txt:#5B4C43;--mut:#5B4C43;--fio:#DDD2BF;--r:28px 28px 28px 8px}
+:root{color-scheme:only light;--marfim:#F6F5EC;--papel:#EFE7DA;--areia:#E1DACA;--blush:#EFE7DA;--neutro:#C1B6A4;--nude:#94735E;--nude-txt:#86654F;--borda:#8F7B68;--terra:#5B4C43;--noite:#2B211C;--txt:#5B4C43;--mut:#5B4C43;--fio:#DDD2BF;--r:28px 28px 28px 8px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hero .w>*,.duas>*,.nome-hist>*{min-width:0}
@@ -82,13 +82,13 @@ fieldset.grupo{border:0;min-width:0}
 .grupo h3{margin-bottom:14px;color:var(--noite)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{cursor:pointer;border:1px solid var(--neutro);background:var(--papel);padding:11px 20px;border-radius:999px;font-size:.95rem;transition:.2s;user-select:none}
+.chips label{cursor:pointer;border:1px solid var(--borda);background:var(--papel);padding:11px 20px;border-radius:999px;font-size:.95rem;transition:.2s;user-select:none}
 .chips label:hover{border-color:var(--terra)}
 .chips input:checked+label{background:var(--noite);color:var(--papel);border-color:var(--noite)}
 .chips input:focus-visible+label{outline:2px solid var(--terra);outline-offset:2px}
 .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:34px}
 .passo{background:var(--marfim);border:1px solid var(--nude);border-radius:var(--r);padding:28px}
-.passo .n{font-size:2.6rem;color:var(--nude);line-height:1}
+.passo .n{font-size:2.6rem;color:var(--nude-txt);line-height:1}
 .passo h3{color:var(--noite);margin:10px 0 8px;font-size:1.4rem}
 .passo p{font-size:.95rem;color:var(--txt)}
 .duas{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
@@ -96,7 +96,7 @@ fieldset.grupo{border:0;min-width:0}
 .form .t{display:block;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);margin:24px 0 10px;font-weight:500}
 .form .t:first-child{margin-top:0}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.form select,.form input[type=text]{width:100%;font:400 1rem Jost,sans-serif;padding:14px 16px;border-radius:14px;border:1px solid var(--fio);background:#fff;color:var(--noite)}
+.form select,.form input[type=text]{width:100%;font:400 1rem Jost,sans-serif;padding:14px 16px;border-radius:14px;border:1px solid var(--borda);background:#fff;color:var(--noite)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.row2{grid-template-columns:1fr}}
 .previa{background:var(--blush);border-radius:18px;padding:18px 20px;font-size:.95rem;color:var(--noite);white-space:pre-wrap;margin:6px 0 20px;border:1px solid var(--fio)}
@@ -115,7 +115,7 @@ details p{margin-top:12px;color:var(--mut);max-width:680px}
 footer{background:var(--areia);color:var(--txt);padding:60px 0 100px;font-size:.93rem;border-top:1px solid var(--fio)}
 footer .logo{color:var(--noite)} footer a{color:var(--noite)}
 footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
-footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
+footer small{display:block;margin-top:34px;font-size:.8rem}
 .zap{position:fixed;right:18px;bottom:18px;z-index:30;transition:opacity .2s;background:var(--noite);color:var(--marfim);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:500;box-shadow:0 8px 22px rgba(0,0,0,.22)}
 
 .zap.off{opacity:0;visibility:hidden}
