@@ -70,6 +70,8 @@ nav a{text-decoration:none;font-size:.92rem;color:var(--mut)} nav a:hover{color:
 .nome-hist{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 @media(max-width:1024px){.nome-hist,.duas{grid-template-columns:1fr!important;gap:36px}}
 .grupo{margin-bottom:34px}
+fieldset.grupo{border:0;min-width:0}
+.grupo legend{display:block;width:100%;padding:0}
 .grupo h3{margin-bottom:14px;color:var(--noite)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
@@ -141,34 +143,34 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
  <h2>O que a Olippa <em>cuida.</em></h2>
  <p class="lead">Da pele ao olhar, sempre depois da avaliação. Escolha o cuidado que te interessa: ele já entra na mensagem do agendamento.</p>
 
- <div class="grupo"><h3>Cuidados com a pele</h3><div class="chips" data-grupo>
-  <input type="checkbox" id="c1" value="Limpeza de pele"><label for="c1">Limpeza de pele</label>
-  <input type="checkbox" id="c2" value="Peelings"><label for="c2">Peelings</label>
-  <input type="checkbox" id="c3" value="Microagulhamento"><label for="c3">Microagulhamento</label>
-  <input type="checkbox" id="c4" value="Dermaplaning"><label for="c4">Dermaplaning</label>
-  <input type="checkbox" id="c5" value="Revitalização facial"><label for="c5">Revitalização facial</label>
-  <input type="checkbox" id="c15" value="Tratamento de Manchas"><label for="c15">Tratamento de Manchas</label>
-  <input type="checkbox" id="c16" value="Protocolos faciais"><label for="c16">Protocolos faciais</label>
- </div><div class="expl" aria-live="polite"></div></div>
- <div class="grupo"><h3>Cuidados com o olhar</h3><div class="chips" data-grupo>
-  <input type="checkbox" id="c6" value="Design de sobrancelha"><label for="c6">Design de sobrancelha</label>
-  <input type="checkbox" id="c7" value="Tintura de sobrancelha"><label for="c7">Tintura de sobrancelha</label>
-  <input type="checkbox" id="c8" value="Brow lamination"><label for="c8">Brow lamination</label>
-  <input type="checkbox" id="c9" value="Lash lifting"><label for="c9">Lash lifting</label>
- </div><div class="expl" aria-live="polite"></div></div>
- <div class="grupo"><h3>Depilação</h3><div class="chips" data-grupo>
-  <input type="checkbox" id="c10" value="Depilação com cera"><label for="c10">Com cera</label>
-  <input type="checkbox" id="c11" value="Depilação com linha (rosto)"><label for="c11">Com linha (rosto)</label>
- </div><div class="expl" aria-live="polite"></div></div>
- <div class="grupo"><h3>Cabelo e corpo</h3><div class="chips" data-grupo>
-  <input type="checkbox" id="c12" value="Protocolos capilares e corporais"><label for="c12">Protocolos capilares e corporais, indicados na avaliação</label>
- </div><div class="expl" aria-live="polite"></div></div>
+ <fieldset class="grupo"><legend><h3>Cuidados com a pele</h3></legend><div class="chips" data-grupo>
+  <input type="radio" name="cuidado" id="c1" value="Limpeza de pele"><label for="c1">Limpeza de pele</label>
+  <input type="radio" name="cuidado" id="c2" value="Peelings"><label for="c2">Peelings</label>
+  <input type="radio" name="cuidado" id="c3" value="Microagulhamento"><label for="c3">Microagulhamento</label>
+  <input type="radio" name="cuidado" id="c4" value="Dermaplaning"><label for="c4">Dermaplaning</label>
+  <input type="radio" name="cuidado" id="c5" value="Revitalização facial"><label for="c5">Revitalização facial</label>
+  <input type="radio" name="cuidado" id="c15" value="Tratamento de Manchas"><label for="c15">Tratamento de Manchas</label>
+  <input type="radio" name="cuidado" id="c16" value="Protocolos faciais"><label for="c16">Protocolos faciais</label>
+ </div><div class="expl" aria-live="polite"></div></fieldset>
+ <fieldset class="grupo"><legend><h3>Cuidados com o olhar</h3></legend><div class="chips" data-grupo>
+  <input type="radio" name="cuidado" id="c6" value="Design de sobrancelha"><label for="c6">Design de sobrancelha</label>
+  <input type="radio" name="cuidado" id="c7" value="Tintura de sobrancelha"><label for="c7">Tintura de sobrancelha</label>
+  <input type="radio" name="cuidado" id="c8" value="Brow lamination"><label for="c8">Brow lamination</label>
+  <input type="radio" name="cuidado" id="c9" value="Lash lifting"><label for="c9">Lash lifting</label>
+ </div><div class="expl" aria-live="polite"></div></fieldset>
+ <fieldset class="grupo"><legend><h3>Depilação</h3></legend><div class="chips" data-grupo>
+  <input type="radio" name="cuidado" id="c10" value="Depilação com cera"><label for="c10">Com cera</label>
+  <input type="radio" name="cuidado" id="c11" value="Depilação com linha (rosto)"><label for="c11">Com linha (rosto)</label>
+ </div><div class="expl" aria-live="polite"></div></fieldset>
+ <fieldset class="grupo"><legend><h3>Cabelo e corpo</h3></legend><div class="chips" data-grupo>
+  <input type="radio" name="cuidado" id="c12" value="Protocolos capilares e corporais"><label for="c12">Protocolos capilares e corporais, indicados na avaliação</label>
+ </div><div class="expl" aria-live="polite"></div></fieldset>
 
- <div class="grupo"><h3>Procedimentos injetáveis</h3><div class="chips" data-grupo>
-  <input type="checkbox" id="c17" value="Suavização de linhas de expressão (botox)"><label for="c17">Suavização de linhas de expressão (botox)</label>
-  <input type="checkbox" id="c18" value="Preenchimento"><label for="c18">Preenchimento</label>
-  <input type="checkbox" id="c19" value="Bioestimuladores"><label for="c19">Bioestimuladores</label>
- </div><div class="expl" aria-live="polite"></div></div>
+ <fieldset class="grupo"><legend><h3>Procedimentos injetáveis</h3></legend><div class="chips" data-grupo>
+  <input type="radio" name="cuidado" id="c17" value="Suavização de linhas de expressão (botox)"><label for="c17">Suavização de linhas de expressão (botox)</label>
+  <input type="radio" name="cuidado" id="c18" value="Preenchimento"><label for="c18">Preenchimento</label>
+  <input type="radio" name="cuidado" id="c19" value="Bioestimuladores"><label for="c19">Bioestimuladores</label>
+ </div><div class="expl" aria-live="polite"></div></fieldset>
  <div id="fonte-ex" hidden><dl>
   <div><dt>Limpeza de pele</dt><dd>Cuidado feito em etapas para remover da pele o excesso de oleosidade, as impurezas e os cravos, com extração delicada. É uma base para outros cuidados com a pele. O tipo de limpeza e o intervalo entre as sessões variam conforme a sua pele e são definidos na avaliação.</dd></div>
   <div><dt>Peelings</dt><dd>Aplicação de ácidos na pele, em concentração e tempo controlados, para estimular a renovação das camadas mais superficiais. O ácido escolhido depende do seu tipo de pele e do que está sendo cuidado, e o protetor solar é indispensável nos dias seguintes. Quem pode fazer e com que frequência é definido na avaliação.</dd></div>
@@ -206,7 +208,7 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
  <h2>Tudo começa <em>pela avaliação.</em></h2>
  <p class="lead">Todo procedimento invasivo passa antes por uma avaliação com a Dra. Larissa. Ela pode ser online, sem cobrança, ou presencial, cobrando apenas o horário.</p>
  <div class="passos">
-  <div class="passo"><div class="n">01</div><h3>Você chama</h3><p>Escolha os cuidados e envie a mensagem pelo WhatsApp.</p></div>
+  <div class="passo"><div class="n">01</div><h3>Você chama</h3><p>Escolha o cuidado e envie a mensagem pelo WhatsApp.</p></div>
   <div class="passo"><div class="n">02</div><h3>Avaliação</h3><p>A Dra. responde suas dúvidas e explica o que faz sentido no seu caso.</p></div>
   <div class="passo"><div class="n">03</div><h3>Agenda e atendimento</h3><p>A equipe confirma dia, horário e local. Os cuidados depois do procedimento são explicados pessoalmente.</p></div>
  </div>
@@ -291,9 +293,10 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
       it.appendChild(b);it.appendChild(p);box.appendChild(it);
     });
   }
-  checks.forEach(function(c){c.addEventListener('change',function(){
-    if(c.checked){checks.forEach(function(o){if(o!==c)o.checked=false});ativo=c}else if(ativo===c){ativo=null}
-  })});
+  checks.forEach(function(c){
+    c.addEventListener('click',function(){ if(ativo===c){c.checked=false;ativo=null}else{ativo=c}; render() });
+    c.addEventListener('change',function(){ if(c.checked)ativo=c });
+  });
   function render(){
     var sel=checks.filter(function(c){return c.checked}).map(function(c){return c.value});
     $('escolhidos').textContent=sel.length?sel.join(', '):'Nenhum ainda. Escolha acima, em "O que a Olippa cuida", ou deixe em branco para conversar sobre isso na avaliação.';
