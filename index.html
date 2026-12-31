@@ -86,8 +86,9 @@ fieldset.grupo{border:0;min-width:0}
 .passo p{font-size:.95rem;color:var(--txt)}
 .duas{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .form{background:var(--papel);border:1px solid var(--fio);border-radius:var(--r);padding:34px}
-.form label.t{display:block;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);margin:24px 0 10px;font-weight:500}
-.form label.t:first-child{margin-top:0}
+.form .t{display:block;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);margin:24px 0 10px;font-weight:500}
+.form .t:first-child{margin-top:0}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .form select,.form input[type=text]{width:100%;font:400 1rem Jost,sans-serif;padding:14px 16px;border-radius:14px;border:1px solid var(--fio);background:#fff;color:var(--noite)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.row2{grid-template-columns:1fr}}
@@ -235,7 +236,7 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   <p class="dica">Nada do que você preenche aqui é guardado. Os dados só aparecem na mensagem do seu WhatsApp, que você revisa antes de enviar.</p>
  </div>
  <div class="form">
-  <label class="t">Cuidado escolhido</label>
+  <p class="t" id="lbl-escolhidos">Cuidado escolhido</p>
   <div id="escolhidos" style="color:var(--mut);font-size:.95rem">Nenhum ainda. Escolha acima, em "O que a Olippa cuida", ou deixe em branco para conversar sobre isso na avaliação.</div>
   <div class="row2">
    <div><label class="t" for="dia">Melhor dia</label>
@@ -246,8 +247,9 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   <p class="dica" id="dicaSab" hidden>Aos sábados atendemos de manhã (8h às 12h).</p>
   <label class="t" for="nome">Seu nome</label>
   <input type="text" id="nome" placeholder="Como posso te chamar?" autocomplete="off">
-  <label class="t">Sua mensagem, ao vivo</label>
+  <p class="t" id="lbl-previa">Sua mensagem, ao vivo</p>
   <div class="previa" id="previa"></div>
+   <div class="so-leitor" id="aviso" aria-live="polite" aria-atomic="true"></div>
   <a class="btn" id="enviar" href="https://wa.me/5531983170168" target="_blank" rel="noopener">Enviar no WhatsApp</a>
  </div>
 </div></section>
@@ -281,8 +283,10 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   var fonte={};
   [].slice.call(document.querySelectorAll('#fonte-ex div')).forEach(function(d){var t=d.querySelector('dt'),x=d.querySelector('dd');if(t&&x)fonte[t.textContent.trim()]=x.textContent.trim()});
   var grupos=[].slice.call(document.querySelectorAll('.grupo'));
-  var ativo=null;
+  var ativo=null,mostrado=null;
   function explica(){
+    if(mostrado===ativo)return;
+    mostrado=ativo;
     grupos.forEach(function(g){
       var box=g.querySelector('.expl');if(!box)return;
       box.textContent='';
@@ -297,14 +301,18 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
     c.addEventListener('click',function(){ if(ativo===c){c.checked=false;ativo=null}else{ativo=c}; render() });
     c.addEventListener('change',function(){ if(c.checked)ativo=c });
   });
+  var tAviso;
+  function anuncia(m){clearTimeout(tAviso);tAviso=setTimeout(function(){var a=$('aviso');if(a.textContent!==m)a.textContent=m},1200)}
   function render(){
     var sel=checks.filter(function(c){return c.checked}).map(function(c){return c.value});
-    $('escolhidos').textContent=sel.length?sel.join(', '):'Nenhum ainda. Escolha acima, em "O que a Olippa cuida", ou deixe em branco para conversar sobre isso na avaliação.';
+    var txtEsc=sel.length?sel.join(', '):'Nenhum ainda. Escolha acima, em "O que a Olippa cuida", ou deixe em branco para conversar sobre isso na avaliação.';
+    if($('escolhidos').textContent!==txtEsc)$('escolhidos').textContent=txtEsc;
     if(dia.value==='Sábado'){turno.value='Manhã';}
     $('dicaSab').hidden=dia.value!=='Sábado';
     var n=nome.value.trim();
     var m='Olá! '+(n?'Meu nome é '+n+'. ':'')+'Gostaria de agendar uma avaliação'+(sel.length?' para: '+sel.join(', '):'')+'.\nMelhor dia: '+dia.value+'.\nMelhor turno: '+turno.value+'.';
     $('previa').textContent=m;
+    anuncia(m);
     explica();
     $('enviar').href='https://wa.me/5531983170168?text='+encodeURIComponent(m);
   }
