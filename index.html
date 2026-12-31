@@ -94,6 +94,13 @@ footer .logo{color:var(--noite)} footer a{color:var(--noite)}
 footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
 footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
 .zap{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--noite);color:var(--marfim);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:500;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+
+.expl{margin-top:14px}
+.expl .vazio{font-size:.88rem;color:var(--mut);opacity:.8}
+.expl .it{background:var(--papel);border:1px solid var(--fio);border-radius:18px;padding:16px 20px;margin-top:10px;max-width:760px}
+.expl .it b{display:block;font-weight:400;color:var(--noite);font-size:1rem;margin-bottom:2px}
+.expl .it p{font-size:.93rem;color:var(--mut);margin:0}
+.nota-ex{margin-top:8px;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -119,7 +126,7 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
 <section id="cuidados"><div class="w">
  <div class="eyebrow">Serviços</div>
  <h2>O que a Olippa <em>cuida.</em></h2>
- <p class="lead">Da pele ao olhar, sempre depois da avaliação. Marque os que te interessam: eles já entram na mensagem do agendamento.</p>
+ <p class="lead">Da pele ao olhar, sempre depois da avaliação. Escolha o cuidado que te interessa: ele já entra na mensagem do agendamento.</p>
 
  <div class="grupo"><h3>Cuidados com a pele</h3><div class="chips" data-grupo>
   <input type="checkbox" id="c1" value="Limpeza de pele"><label for="c1">Limpeza de pele</label>
@@ -129,28 +136,27 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   <input type="checkbox" id="c5" value="Revitalização facial"><label for="c5">Revitalização facial</label>
   <input type="checkbox" id="c15" value="Clareamento de manchas"><label for="c15">Clareamento de manchas</label>
   <input type="checkbox" id="c16" value="Protocolos faciais"><label for="c16">Protocolos faciais</label>
- </div></div>
+ </div><div class="expl" aria-live="polite"></div></div>
  <div class="grupo"><h3>Cuidados com o olhar</h3><div class="chips" data-grupo>
   <input type="checkbox" id="c6" value="Design de sobrancelha"><label for="c6">Design de sobrancelha</label>
   <input type="checkbox" id="c7" value="Tintura de sobrancelha"><label for="c7">Tintura de sobrancelha</label>
   <input type="checkbox" id="c8" value="Brow lamination"><label for="c8">Brow lamination</label>
   <input type="checkbox" id="c9" value="Lash lifting"><label for="c9">Lash lifting</label>
- </div></div>
+ </div><div class="expl" aria-live="polite"></div></div>
  <div class="grupo"><h3>Depilação</h3><div class="chips" data-grupo>
   <input type="checkbox" id="c10" value="Depilação com cera"><label for="c10">Com cera</label>
   <input type="checkbox" id="c11" value="Depilação com linha (rosto)"><label for="c11">Com linha (rosto)</label>
- </div></div>
+ </div><div class="expl" aria-live="polite"></div></div>
  <div class="grupo"><h3>Cabelo e corpo</h3><div class="chips" data-grupo>
   <input type="checkbox" id="c12" value="Protocolos capilares e corporais"><label for="c12">Protocolos capilares e corporais, indicados na avaliação</label>
- </div></div>
+ </div><div class="expl" aria-live="polite"></div></div>
 
  <div class="grupo"><h3>Procedimentos injetáveis</h3><div class="chips" data-grupo>
   <input type="checkbox" id="c17" value="Suavização de linhas de expressão (botox)"><label for="c17">Suavização de linhas de expressão (botox)</label>
   <input type="checkbox" id="c18" value="Preenchimento"><label for="c18">Preenchimento</label>
   <input type="checkbox" id="c19" value="Bioestimuladores"><label for="c19">Bioestimuladores</label>
- </div></div>
- <details class="ex"><summary>O que é cada cuidado</summary>
- <dl>
+ </div><div class="expl" aria-live="polite"></div></div>
+ <div id="fonte-ex" hidden><dl>
   <div><dt>Limpeza de pele</dt><dd>Cuidado feito em etapas para tirar da pele o excesso de oleosidade, as impurezas e os cravos, com extração delicada. Deixa a pele limpa e preparada para receber os outros cuidados. O tipo de limpeza e o intervalo entre as sessões variam conforme a sua pele.</dd></div>
   <div><dt>Peelings</dt><dd>Aplicação de ácidos na pele, em concentração e tempo controlados, para estimular a renovação das camadas mais superficiais. O ácido escolhido depende do seu tipo de pele e do que está sendo cuidado, e o protetor solar é indispensável nos dias seguintes. Quem pode fazer e com que frequência é definido na avaliação.</dd></div>
   <div><dt>Microagulhamento</dt><dd>Uma caneta com microagulhas faz pequenos estímulos na pele, que responde com um processo natural de reparo. É usado em protocolos de cuidado com a textura e pode ser combinado com outros ativos na mesma sessão. Nos dias seguintes a pele pede cuidados específicos, que a Dra. orienta. A indicação depende da avaliação.</dd></div>
@@ -168,9 +174,8 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   <div><dt>Suavização de linhas de expressão (botox)</dt><dd>Procedimento injetável feito pela Dra. Larissa que atua nos músculos responsáveis pelas linhas de expressão, como as da testa e ao redor dos olhos, para suavizá-las. O efeito é temporário, por isso o acompanhamento e o intervalo entre as aplicações são combinados com você. Só é indicado após avaliação individual.</dd></div>
   <div><dt>Preenchimento</dt><dd>Procedimento injetável usado para repor volume e valorizar contornos em áreas do rosto definidas na avaliação. A Dra. conversa com você sobre o que faz sentido, o que é possível e quais cuidados virão depois, com foco na naturalidade.</dd></div>
   <div><dt>Bioestimuladores</dt><dd>Procedimento injetável que estimula a própria pele a produzir colágeno, usado em cuidados com a firmeza e a qualidade da pele. O número de sessões e o intervalo entre elas são definidos na avaliação, de acordo com o seu caso.</dd></div>
- </dl>
- <p class="dica nota">Cada pessoa é diferente: o que faz sentido para você é definido na avaliação com a Dra. Larissa.</p>
- </details>
+ </dl></div>
+ <p class="dica nota-ex">Cada pessoa é diferente: o que faz sentido para você é definido na avaliação com a Dra. Larissa.</p>
 </div></section>
 
 <section id="larissa"><div class="w duas">
@@ -215,7 +220,7 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   <p class="dica">Nada do que você preenche aqui é guardado. Os dados só aparecem na mensagem do seu WhatsApp, que você revisa antes de enviar.</p>
  </div>
  <div class="form">
-  <label class="t">Cuidados escolhidos</label>
+  <label class="t">Cuidado escolhido</label>
   <div id="escolhidos" style="color:var(--mut);font-size:.95rem">Nenhum ainda. Escolha acima, em "O que a Olippa cuida", ou deixe em branco para conversar sobre isso na avaliação.</div>
   <div class="row2">
    <div><label class="t" for="dia">Melhor dia</label>
@@ -258,6 +263,24 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
   var $=function(i){return document.getElementById(i)};
   var checks=[].slice.call(document.querySelectorAll('.chips input'));
   var dia=$('dia'),turno=$('turno'),nome=$('nome');
+  var fonte={};
+  [].slice.call(document.querySelectorAll('#fonte-ex div')).forEach(function(d){var t=d.querySelector('dt'),x=d.querySelector('dd');if(t&&x)fonte[t.textContent.trim()]=x.textContent.trim()});
+  var grupos=[].slice.call(document.querySelectorAll('.grupo'));
+  var ativo=null;
+  function explica(){
+    grupos.forEach(function(g){
+      var box=g.querySelector('.expl');if(!box)return;
+      box.textContent='';
+      if(!ativo||!g.contains(ativo))return;
+      var it=document.createElement('div');it.className='it';
+      var b=document.createElement('b');b.textContent=ativo.value;
+      var p=document.createElement('p');p.textContent=fonte[ativo.value]||'';
+      it.appendChild(b);it.appendChild(p);box.appendChild(it);
+    });
+  }
+  checks.forEach(function(c){c.addEventListener('change',function(){
+    if(c.checked){checks.forEach(function(o){if(o!==c)o.checked=false});ativo=c}else if(ativo===c){ativo=null}
+  })});
   function render(){
     var sel=checks.filter(function(c){return c.checked}).map(function(c){return c.value});
     $('escolhidos').textContent=sel.length?sel.join(', '):'Nenhum ainda. Escolha acima, em "O que a Olippa cuida", ou deixe em branco para conversar sobre isso na avaliação.';
@@ -266,12 +289,12 @@ footer small{display:block;margin-top:34px;opacity:.75;font-size:.8rem}
     var n=nome.value.trim();
     var m='Olá! '+(n?'Meu nome é '+n+'. ':'')+'Gostaria de agendar uma avaliação'+(sel.length?' para: '+sel.join(', '):'')+'.\nMelhor dia: '+dia.value+'.\nMelhor turno: '+turno.value+'.';
     $('previa').textContent=m;
+    explica();
     $('enviar').href='https://wa.me/5531983170168?text='+encodeURIComponent(m);
   }
   checks.concat([dia,turno,nome]).forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render)});
   render();
 })();
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
